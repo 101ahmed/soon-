@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رحلة المجموعة الشمسية للأطفال</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="header-tools">
+        <label for="lang-select" class="lang-label">
+          <span id="lang-label-text">اللغة</span>
+        </label>
+        <select id="lang-select" class="lang-select">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <h1 id="app-heading">رحلة إلى المجموعة الشمسية</h1>
+      <p class="tagline" id="app-tagline">
+        اضغط على أي كوكب أو على الشمس لقراءة قصة بسيطة عنه. يمكنك إيقاف الحركة
+        أو تغيير السرعة من الأزرار أسفل الرسم.
+      </p>
+    </header>
+
+    <main class="main">
+      <section class="stage-wrap" id="stage-section" aria-label="نموذج المجموعة الشمسية">
+        <div class="controls" id="controls-bar" role="toolbar" aria-label="أدوات العرض">
+          <button type="button" id="btn-pause" class="btn" aria-pressed="false">
+            إيقاف الحركة
+          </button>
+          <label class="speed-label">
+            <span id="speed-label-text">سرعة المدارات</span>
+            <input
+              type="range"
+              id="speed"
+              min="0.2"
+              max="2.5"
+              step="0.1"
+              value="1"
+              aria-valuemin="0.2"
+              aria-valuemax="2.5"
+            />
+          </label>
+        </div>
+
+        <div class="canvas-host" id="solar-system">
+          <canvas id="solar-canvas"></canvas>
+        </div>
+
+        <p class="hint" id="hint-text">نصيحة: جرّب تكبير الشاشة على الهاتف لراحة العين.</p>
+      </section>
+
+      <aside class="panel" id="panel" hidden>
+        <button type="button" class="panel-close" id="panel-close" aria-label="إغلاق">
+          ×
+        </button>
+        <h2 id="panel-title"></h2>
+        <p class="panel-definition" id="panel-definition-block">
+          <span class="panel-definition-label" id="panel-definition-label"></span>
+          <span id="panel-definition-text"></span>
+        </p>
+        <p id="panel-lead" class="panel-lead"></p>
+        <ul id="panel-facts" class="facts"></ul>
+        <p id="panel-extra" class="panel-extra"></p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p id="footer-text">
+        هذا العرض مبسّط: الأحجام والمسافات ليست حقيقية، لكن ترتيب الشمس والكواكب الثمانية وبلوتو كوكب
+        قزم يعكس الأفكار العلمية الصحيحة للمبتدئين.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

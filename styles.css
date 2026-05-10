@@ -1,0 +1,303 @@
+:root {
+  --bg-deep: #0a0e1a;
+  --bg-panel: rgba(18, 24, 42, 0.92);
+  --text: #e8ecf4;
+  --muted: #9aa5c4;
+  --accent: #ffd166;
+  font-family: "Tajawal", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 30% 20%, #1a2744 0%, var(--bg-deep) 55%);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff8 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, #fff6 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 75%, #fff5 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 10%, #fff4 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 50%, #fff3 0%, transparent 100%);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.5rem 1rem 0.5rem;
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.lang-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lang-select {
+  font-family: inherit;
+  font-weight: 700;
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lang-select:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 800;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(255, 209, 102, 0.35);
+}
+
+.tagline {
+  margin: 0 auto;
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: min(1400px, 100%);
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    align-items: start;
+  }
+}
+
+.stage-wrap {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  background: linear-gradient(135deg, #5c7cfa, #7950f2);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(92, 124, 250, 0.35);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #868e96, #495057);
+  box-shadow: none;
+}
+
+.speed-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.speed-label input {
+  width: 120px;
+  accent-color: var(--accent);
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* يملأ عرض عمود المشهد ويتكبّر حتى min(92vmin, 920px) مع بقاء المربع */
+.canvas-host {
+  position: relative;
+  width: 100%;
+  max-width: min(92vmin, 920px);
+  margin: 0.5rem auto 0;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  min-height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(139, 158, 255, 0.35);
+  background: radial-gradient(ellipse at 50% 35%, #1a2460 0%, #0d1228 50%, #080c1c 100%);
+  box-shadow:
+    0 0 40px rgba(99, 102, 241, 0.15),
+    inset 0 0 60px rgba(15, 23, 42, 0.5);
+}
+
+.canvas-host.is-paused #solar-canvas {
+  opacity: 0.92;
+  filter: saturate(0.85);
+}
+
+#solar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas-host:active #solar-canvas {
+  cursor: grabbing;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem 1.35rem;
+  position: relative;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel-close {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-end: 0.65rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+
+.panel-definition {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 209, 102, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.panel-definition-label {
+  font-weight: 800;
+  color: var(--accent);
+  margin-inline-end: 0.35rem;
+}
+
+.panel-definition[hidden] {
+  display: none;
+}
+
+.panel-lead {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.facts {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  padding-inline-end: 0;
+  color: var(--text);
+}
+
+.facts li {
+  margin-bottom: 0.5rem;
+}
+
+.facts li::marker {
+  color: var(--accent);
+}
+
+.panel-extra {
+  margin: 0.85rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 1.5rem auto 2rem;
+  padding: 0 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
